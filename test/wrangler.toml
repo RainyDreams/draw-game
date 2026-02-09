@@ -1,0 +1,19 @@
+name = "durable-object-counter-test"  # Worker 名称
+main = "src/index.js"                 # 入口文件路径
+compatibility_date = "2024-01-01"     # 兼容性日期
+compatibility_flags = ["nodejs_compat"] # 兼容标志（可选）
+
+[durable_objects]
+bindings = [
+  { name = "COUNTER_DO", class_name = "Counter" }
+]
+
+# 关键：添加 SQLite-backed DO 的迁移配置（免费计划必填）
+[[migrations]]
+tag = "v1" # 迁移版本标签，可自定义（如 v1、init 等）
+new_sqlite_classes = ["Counter"] # 指定要创建的 DO 类名（必须和代码中的类名一致）
+
+# DO 类定义（免费计划下这部分仅需保留，核心由 migrations 控制）
+[[durable_objects.classes]]
+name = "Counter"
+script = "src/index.js"

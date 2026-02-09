@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 这里可以加一些全局补丁 */
+body {
+  @apply bg-wx-bg text-gray-900; /* 默认微信灰背景 */
+}
+
+/* 解决 iOS 点击高亮问题 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,19 @@
+name = "horse-draw-game"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-02-09"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "draw_db"
+database_id = "418d1226-96fb-4d31-9634-040f2d516500" 
+
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["GameRoom"]
+
+[vars]
+GOOGLE_API_KEY = "你的_GEMINI_API_KEY"
